@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Sports Scheduler</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <h1>Sports Scheduler</h1>
+    <div id="menu" class="menu">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/sessions">Sessions</a>
+      <a href="/profile">Profile</a>
+      <a href="/auth/signout">Logout</a>
+    </div>
+  </header>
+  <main>
+    <h2>Profile</h2>
+    <div class="profile-overview">
+      <div class="welcome-message">
+        <h3>Welcome back, <%= user.name %>!</h3>
+        <p>Role: <%= user.role %></p>
+      </div>
+      <div class="quick-stats">
+        <div class="stat-card">
+          <h4>Total Sessions</h4>
+          <p>0</p>
+        </div>
+        <div class="stat-card">
+          <h4>Sessions Created</h4>
+          <p>0</p>
+        </div>
+        <div class="stat-card">
+          <h4>Sessions Joined</h4>
+          <p>0</p>
+        </div>
+      </div>
+    </div>
+    <div class="profile-stats">
+      <h3>Session Comparison</h3>
+      <div class="chart-container">
+        <div class="bar-chart">
+          <div class="bar-item">
+            <div class="bar-label">Total Sessions</div>
+            <div class="bar" style="width: 60%; background-color: #28a745;">60%</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">My Sessions</div>
+            <div class="bar" style="width: 40%; background-color: #007bff;">40%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="personal-details">
+      <h3>Personal Details</h3>
+      <form>
+        <label for="name">Name:</label>
+        <input type="text" id="name" value="<%= user.name %>">
+        <label for="email">Email:</label>
+        <input type="email" id="email" value="<%= user.email %>">
+        <button type="submit">Update</button>
+      </form>
+    </div>
+    <div class="recent-activity">
+      <h3>Recent Activity</h3>
+      <ul>
+        <li>Joined session: Basketball Practice - 2025-09-15</li>
+        <li>Created session: Football Match - 2025-09-10</li>
+        <li>Updated profile - 2025-09-05</li>
+      </ul>
+    </div>
+  </main>
+  <script src="/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sessions - Sports Scheduler</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <h1>Sports Scheduler</h1>
+    <div id="menu" class="menu">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/sessions">Sessions</a>
+      <a href="/profile">Profile</a>
+      <a href="/auth/signout">Logout</a>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <h2>All Sessions</h2>
+      <div class="header-controls">
+        <a href="/sessions/create">Create Session</a>
+        <select id="session-filter" onchange="filterSessions()">
+          <option value="all">All Sessions</option>
+          <option value="my">My Sessions</option>
+        </select>
+      </div>
+    </div>
+    <% if (user.role === 'admin') { %>
+      <div class="admin-controls">
+        <a href="/admin/sports">Manage Sports</a>
+        <a href="/admin/reports">View Reports</a>
+      </div>
+    <% } %>
+    <div class="sessions-container">
+      <!-- My Sessions Section -->
+      <div class="session-section">
+        <h3>My Sessions</h3>
+        <ul>
+          <% sessions.filter(session => session.creator_id === user.id || (session.players && session.players.includes(user.id))).forEach(session => { %>
+            <li class="session-item my-session" data-creator="<%= session.creator_id %>">
+              <div class="session-info">
+                <strong><%= sportMap[session.sport_id] %></strong> on <%= session.date %> at <%= session.time %> at <%= session.venue %>
+                <br>Players: <%= session.players ? session.players.length : 0 %>
+                <% if (session.creator_id === user.id) { %>
+                  <br><em>You created this session</em>
+                <% } else { %>
+                  <br><em>You joined this session</em>
+                <% } %>
+                <% if (session.status === 'cancelled') { %>
+                  <br><em>Cancelled: <%= session.cancel_reason %></em>
+                <% } %>
+              </div>
+              <div class="session-actions">
+                <% if (session.creator_id === user.id && session.status === 'active') { %>
+                  <form action="/sessions/<%= session.id %>/cancel" method="post" style="display:inline;">
+                    <input type="text" name="reason" placeholder="Reason" required>
+                    <button type="submit">Cancel</button>
+                  </form>
+                <% } %>
+              </div>
+            </li>
+          <% }); %>
+        </ul>
+      </div>
+
+      <!-- Available Sessions Section -->
+      <div class="session-section">
+        <h3>Available Sessions</h3>
+        <ul>
+          <% sessions.filter(session => session.creator_id !== user.id && (!session.players || !session.players.includes(user.id))).forEach(session => { %>
+            <li class="session-item available-session" data-creator="<%= session.creator_id %>">
+              <div class="session-info">
+                <strong><%= sportMap[session.sport_id] %></strong> on <%= session.date %> at <%= session.time %> at <%= session.venue %>
+                <br>Players: <%= session.players ? session.players.length : 0 %>
+                <% if (session.status === 'cancelled') { %>
+                  <br><em>Cancelled: <%= session.cancel_reason %></em>
+                <% } else if (new Date(session.date) <= new Date()) { %>
+                  <br><em>Past session - cannot join</em>
+                <% } %>
+              </div>
+              <div class="session-actions">
+                <% if (session.status === 'active' && new Date(session.date) > new Date()) { %>
+                  <form action="/sessions/<%= session.id %>/join" method="post" style="display:inline;">
+                    <button type="submit">Join</button>
+                  </form>
+                <% } %>
+              </div>
+            </li>
+          <% }); %>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <script src="/js/script.js"></script>
+</body>
+</html>

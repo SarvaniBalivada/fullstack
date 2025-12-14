@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Sessions - Sports Scheduler</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Sports Scheduler</h1>
+    <nav>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/sessions">All Sessions</a>
+      <a href="/sessions/create">Create Session</a>
+      <a href="/auth/signout">Sign Out</a>
+    </nav>
+  </header>
+  <main>
+    <h2>My Sessions</h2>
+    <ul>
+      <% sessions.forEach(session => { %>
+        <li>
+          <strong><%= sportMap[session.sport_id] %></strong> on <%= session.date %> at <%= session.time %> at <%= session.venue %>
+          <br>Players: <%= session.players ? session.players.length : 0 %>
+          <% if (session.status === 'cancelled') { %>
+            <br><em>Cancelled: <%= session.cancel_reason %></em>
+          <% } %>
+          <% if (session.creator_id === user.id && session.status === 'active') { %>
+            <form action="/sessions/<%= session.id %>/cancel" method="post" style="display:inline;">
+              <input type="text" name="reason" placeholder="Reason" required>
+              <button type="submit">Cancel</button>
+            </form>
+          <% } %>
+        </li>
+      <% }); %>
+    </ul>
+  </main>
+  <script src="/js/script.js"></script>
+</body>
+</html>

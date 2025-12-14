@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - Sports Scheduler</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Sports Scheduler</h1>
+    <nav>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/auth/signout">Sign Out</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Administrator Reports</h2>
+
+    <div class="reports-container">
+      <div class="report-section">
+        <h3>Session Statistics</h3>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h4>Total Sessions</h4>
+            <p><%= sessionCount || 0 %></p>
+          </div>
+          <div class="stat-card">
+            <h4>Active Sessions</h4>
+            <p><%= activeSessions || 0 %></p>
+          </div>
+          <div class="stat-card">
+            <h4>Cancelled Sessions</h4>
+            <p><%= cancelledSessions || 0 %></p>
+          </div>
+          <div class="stat-card">
+            <h4>Total Players</h4>
+            <p><%= totalPlayers || 0 %></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h3>Sport Popularity</h3>
+        <div class="popularity-chart">
+          <% sports.forEach(sport => { %>
+            <% const count = sportPopularity[sport.id] || 0; %>
+            <div class="sport-bar">
+              <div class="sport-name"><%= sport.name %></div>
+              <div class="bar-container">
+                <div class="bar" data-width="<%= Math.min(count * 10, 100) %>"></div>
+                <div class="bar-value"><%= count %></div>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h3>Recent Sessions</h3>
+        <div class="recent-sessions">
+          <% if (recentSessions && recentSessions.length > 0) { %>
+            <% recentSessions.forEach(session => { %>
+              <div class="recent-session-item">
+                <div class="session-date"><%= session.date %></div>
+                <div class="session-sport"><%= sportMap[session.sport_id] %></div>
+                <div class="session-players"><%= session.players ? session.players.length : 0 %> players</div>
+              </div>
+            <% }); %>
+          <% } else { %>
+            <p>No recent sessions found.</p>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/js/script.js"></script>
+</body>
+</html>

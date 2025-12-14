@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Sport - Sports Scheduler</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Sports Scheduler</h1>
+    <nav>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/auth/signout">Sign Out</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Create New Sport</h2>
+
+    <div class="create-sport-form">
+      <form action="/admin/sports/create" method="post">
+        <div class="form-group">
+          <label for="name">Sport Name:</label>
+          <input type="text" id="name" name="name" required placeholder="Enter sport name">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn create-btn">Create Sport</button>
+          <a href="/admin/sports" class="btn cancel-btn">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="/js/script.js"></script>
+</body>
+</html>

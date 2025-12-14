@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Sports - Sports Scheduler</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Sports Scheduler</h1>
+    <nav>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/auth/signout">Sign Out</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Manage Sports</h2>
+
+    <div class="sports-management">
+      <div class="create-sport-section">
+        <a href="/admin/sports/create" class="btn create-btn">Create New Sport</a>
+      </div>
+
+      <div class="sports-list">
+        <h3>Existing Sports</h3>
+        <% if (sports && sports.length > 0) { %>
+          <div class="sports-grid">
+            <% sports.forEach(sport => { %>
+              <div class="sport-card">
+                <div class="sport-info">
+                  <h4><%= sport.name %></h4>
+                  <p>ID: <%= sport.id %></p>
+                  <p>Sessions: <%= sport.sessionCount || 0 %></p>
+                </div>
+                <div class="sport-actions">
+                  <a href="/admin/sports/<%= sport.id %>/edit" class="btn edit-btn">Edit</a>
+                  <form action="/admin/sports/<%= sport.id %>/delete" method="post" style="display: inline;">
+                    <button type="submit" class="btn delete-btn" onclick="return confirm('Are you sure you want to delete this sport?')">Delete</button>
+                  </form>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <p>No sports found. <a href="/admin/sports/create">Create your first sport</a></p>
+        <% } %>
+      </div>
+    </div>
+  </main>
+  <script src="/js/script.js"></script>
+</body>
+</html>

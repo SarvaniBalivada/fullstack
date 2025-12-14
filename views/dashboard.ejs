@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Sports Scheduler</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <h1>Sports Scheduler</h1>
+    <div id="menu" class="menu">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/sessions">Sessions</a>
+      <a href="/profile">Profile</a>
+      <a href="/auth/signout">Logout</a>
+    </div>
+  </header>
+  <main>
+    <h2>Welcome, <%= user.name %>!</h2>
+    <div class="stats">
+      <div class="stat">
+        <h3>Total Sessions</h3>
+        <p>0</p>
+      </div>
+      <div class="stat">
+        <h3>My Sessions</h3>
+        <p>0</p>
+      </div>
+    </div>
+    <div class="calendar">
+      <h3>Sports Calendar</h3>
+      <div class="calendar-grid">
+        <div class="day">Sun</div>
+        <div class="day">Mon</div>
+        <div class="day">Tue</div>
+        <div class="day">Wed</div>
+        <div class="day">Thu</div>
+        <div class="day">Fri</div>
+        <div class="day">Sat</div>
+        <!-- Example dates -->
+        <div class="date">1</div>
+        <div class="date">2</div>
+        <div class="date">3</div>
+        <div class="date">4</div>
+        <div class="date">5</div>
+        <div class="date">6</div>
+        <div class="date">7</div>
+        <div class="date">8</div>
+        <div class="date">9</div>
+        <div class="date">10</div>
+        <div class="date">11</div>
+        <div class="date">12</div>
+        <div class="date">13</div>
+        <div class="date">14</div>
+        <div class="date session">15</div>
+        <div class="date">16</div>
+        <div class="date">17</div>
+        <div class="date">18</div>
+        <div class="date">19</div>
+        <div class="date">20</div>
+        <div class="date">21</div>
+        <div class="date">22</div>
+        <div class="date">23</div>
+        <div class="date">24</div>
+        <div class="date">25</div>
+        <div class="date">26</div>
+        <div class="date">27</div>
+        <div class="date">28</div>
+        <div class="date">29</div>
+        <div class="date">30</div>
+        <div class="date">31</div>
+      </div>
+    </div>
+    <% if (user.role === 'admin') { %>
+      <div class="role-panel admin-panel">
+        <h3>Administrator Dashboard</h3>
+        <div class="panel-actions">
+          <a href="/admin/reports" class="btn">View Reports</a>
+          <a href="/sessions/create" class="btn">Create Session</a>
+        </div>
+        <div class="admin-stats">
+          <div class="stat">
+            <h4>Total Users</h4>
+            <p>0</p>
+          </div>
+          <div class="stat">
+            <h4>Active Sessions</h4>
+            <p>0</p>
+          </div>
+        </div>
+      </div>
+    <% } %>
+    <div id="profile-content" class="profile-section" style="display: none;">
+      <h3>Profile</h3>
+      <div class="profile-stats">
+        <div class="graph-placeholder">
+          <p>Total Sessions vs My Sessions</p>
+          <!-- Placeholder for graph -->
+          <div class="graph-bar">
+            <div class="bar total" style="width: 60%;">Total: 0</div>
+            <div class="bar my" style="width: 40%;">My: 0</div>
+          </div>
+        </div>
+      </div>
+      <div class="personal-details">
+        <h4>Personal Details</h4>
+        <form>
+          <label for="name">Name:</label>
+          <input type="text" id="name" value="<%= user.name %>">
+          <label for="email">Email:</label>
+          <input type="email" id="email" value="<%= user.email %>">
+          <button type="submit">Update</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="/js/script.js"></script>
+</body>
+</html>

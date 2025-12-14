@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports Scheduler</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Sports Scheduler</h1>
+    <nav>
+      <a href="/">Home</a>
+      <% if (!user) { %>
+        <a href="/auth/signin">Sign In</a>
+        <a href="/auth/signup">Sign Up</a>
+      <% } else { %>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/auth/signout">Sign Out</a>
+      <% } %>
+    </nav>
+  </header>
+  <main>
+    <h2>Welcome to Sports Scheduler</h2>
+    <p>Plan and organize your sports events easily.</p>
+    <% if (!user) { %>
+      <a href="/auth/signup">Get Started</a>
+    <% } %>
+  </main>
+  <script src="/js/script.js"></script>
+</body>
+</html>

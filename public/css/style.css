@@ -1,0 +1,886 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+}
+
+header {
+  background-color: #d4edda;
+  color: black;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+nav {
+  flex: 0 0 auto;
+}
+
+h1 {
+  flex: 1;
+  text-align: center;
+  background-color: #d4edda;
+  color: black;
+  border-radius: 4px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+nav a {
+  color: black;
+  margin: 0 1rem;
+  text-decoration: none;
+}
+
+main {
+  padding: 2rem;
+  text-align: center;
+}
+
+a {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  background: none;
+  border: 1px solid #ccc;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #f0f0f0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  margin: 0 auto;
+}
+form button {
+  margin-top: 2rem;
+}
+main p a {
+  color: black;
+}
+
+label {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+input, select {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #333;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: black;
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #d4edda;
+  width: 200px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+.menu a {
+  display: block;
+  padding: 1rem;
+  color: black;
+  text-decoration: none;
+  border-bottom: 1px solid #c3e6cb;
+  margin: 0;
+}
+
+.menu a:hover {
+  background-color: #c3e6cb;
+}
+
+.menu a:last-child {
+  border-bottom: none;
+}
+
+.menu.show {
+  display: block;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.stat {
+  background-color: #d4edda;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.stat h3 {
+  margin: 0 0 0.5rem 0;
+  color: black;
+}
+
+.stat p {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0;
+  color: black;
+}
+
+.calendar {
+  margin: 2rem auto;
+  max-width: 600px;
+}
+
+.calendar h3 {
+  text-align: center;
+  color: black;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.day, .date {
+  padding: 0.5rem;
+  text-align: center;
+  background-color: #f0f0f0;
+  border-radius: 4px;
+  color: black;
+}
+
+.day {
+  font-weight: bold;
+  background-color: #e0e0e0;
+}
+
+.date.session {
+  background-color: #d4edda;
+  font-weight: bold;
+}
+
+.dashboard-sections {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.section {
+  flex: 1;
+  background-color: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.section h3 {
+  margin-top: 0;
+  color: black;
+  cursor: pointer;
+}
+
+.section-content {
+  margin-top: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+  padding: 0.5rem 1rem;
+  background-color: #d4edda;
+  color: black;
+  text-decoration: none;
+  border-radius: 4px;
+  border: 1px solid #c3e6cb;
+}
+
+.btn:hover {
+  background-color: #c3e6cb;
+}
+
+.graph-placeholder {
+  margin: 1rem 0;
+}
+
+.graph-bar {
+  display: flex;
+  height: 30px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.bar.total {
+  background-color: #28a745;
+}
+
+.bar.my {
+  background-color: #007bff;
+}
+
+.personal-details {
+  margin-top: 1.5rem;
+}
+
+.personal-details form {
+  display: flex;
+  flex-direction: column;
+}
+
+.personal-details label {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.personal-details input {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.personal-details button {
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.personal-details button:hover {
+  background-color: #c3e6cb;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hamburger {
+    align-self: flex-end;
+  }
+
+  .menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    width: 150px;
+  }
+
+  .dashboard-sections {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(7, 1fr);
+    font-size: 0.8rem;
+  }
+
+  .graph-bar {
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 1rem;
+  }
+
+  .section {
+    padding: 1rem;
+  }
+
+  .calendar {
+    max-width: 100%;
+  }
+}
+.profile-section {
+  margin-top: 2rem;
+  background-color: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.profile-section h3 {
+  margin-top: 0;
+  color: black;
+}
+
+.profile-overview {
+  margin-bottom: 2rem;
+}
+
+.welcome-message {
+  margin-bottom: 1.5rem;
+}
+
+.quick-stats {
+  display: flex;
+  gap: 2rem;
+}
+
+.stat-card {
+  background-color: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  flex: 1;
+}
+
+.stat-card h4 {
+  margin: 0 0 0.5rem 0;
+  color: black;
+}
+
+.stat-card p {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0;
+  color: black;
+}
+
+.recent-activity {
+  margin-top: 2rem;
+}
+
+.recent-activity ul {
+  list-style: none;
+  padding: 0;
+}
+
+.recent-activity li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.reports-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.report-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.report-section h3 {
+  margin-top: 0;
+  color: black;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 0.5rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.popularity-chart {
+  margin-top: 1rem;
+}
+
+.sport-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.sport-name {
+  width: 150px;
+  font-weight: bold;
+  color: black;
+}
+
+.bar-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bar {
+  height: 25px;
+  background-color: #28a745;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.bar-value {
+  font-weight: bold;
+  color: black;
+  min-width: 30px;
+  text-align: right;
+}
+
+.recent-sessions {
+  margin-top: 1rem;
+}
+
+.recent-session-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.session-date, .session-sport, .session-players {
+  flex: 1;
+  text-align: center;
+}
+
+.sports-management {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.create-sport-section {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.create-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.create-btn:hover {
+  background-color: #218838;
+}
+
+.sports-list h3 {
+  color: black;
+  margin-bottom: 1rem;
+}
+
+.sports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.sport-card {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border: 1px solid #dee2e6;
+}
+
+.sport-info h4 {
+  margin: 0 0 0.5rem 0;
+  color: black;
+}
+
+.sport-info p {
+  margin: 0.25rem 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.sport-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.edit-btn {
+  background-color: #007bff;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #0056b3;
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background-color: #c82333;
+}
+
+.create-sport-form {
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: #f8f9fa;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.create-sport-form .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.create-sport-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: black;
+}
+
+.create-sport-form input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.create-sport-form input:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.cancel-btn {
+  background-color: #6c757d;
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.cancel-btn:hover {
+  background-color: #545b62;
+}
+
+.create-session-form {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: #f8f9fa;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.team-setup {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid #dee2e6;
+}
+
+.team-setup h3 {
+  color: black;
+  margin-bottom: 1rem;
+}
+
+.current-players h4 {
+  color: black;
+  margin-bottom: 1rem;
+}
+
+.team-section {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.team {
+  flex: 1;
+  background-color: white;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+.team h5 {
+  margin: 0 0 1rem 0;
+  color: black;
+}
+
+.players-list {
+  margin-bottom: 1rem;
+}
+
+.player-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.player-input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.remove-player {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-player:hover {
+  background-color: #c82333;
+}
+
+.add-player-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-player-btn:hover {
+  background-color: #218838;
+}
+
+.chart-container {
+  margin: 2rem 0;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bar-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bar-label {
+  width: 120px;
+  font-weight: bold;
+  color: black;
+}
+
+.bar {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+  min-width: 50px;
+}
+
+.admin-controls {
+  margin-bottom: 2rem;
+}
+
+.session-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  background-color: #f9f9f9;
+}
+
+.session-info {
+  flex: 1;
+}
+
+.session-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sessions-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.sessions-container ul {
+  text-align: left;
+}
+
+.session-section {
+  margin-bottom: 2rem;
+}
+
+.session-section h3 {
+  color: black;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 0.5rem;
+}
+
+.my-session {
+  border-left: 4px solid #28a745;
+}
+
+.available-session {
+  border-left: 4px solid #007bff;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-controls a {
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.header-controls select {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.role-panel {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.admin-panel {
+  background-color: #e8f5e8;
+  border: 1px solid #c8e6c9;
+}
+
+.player-panel {
+  background-color: #e3f2fd;
+  border: 1px solid #bbdefb;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.admin-stats, .player-stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.role-panel h3 {
+  margin-top: 0;
+  color: black;
+}
+
+.role-panel h4 {
+  margin: 0 0 0.5rem 0;
+  color: black;
+}
